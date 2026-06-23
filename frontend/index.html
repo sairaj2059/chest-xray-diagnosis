@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chest X-Ray Diagnosis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="topbar-logo">🫁 ChestX-Ray Diagnosis</span>
+    <span class="topbar-model">DenseNet121 · NIH ChestX-ray14</span>
+  </header>
+
+  <main class="main">
+
+    <!-- Upload Panel -->
+    <section class="panel upload-panel">
+      <h2 class="panel-title">Upload X-Ray</h2>
+      <p class="panel-sub">Frontal-view chest X-ray (.png or .jpg)</p>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">⬆</div>
+        <p class="drop-text">Drag &amp; drop image here</p>
+        <p class="drop-or">or</p>
+        <label class="btn btn-primary" for="fileInput">Browse File</label>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden />
+      </div>
+
+      <div class="preview-wrap hidden" id="previewWrap">
+        <img class="preview-img" id="previewImg" src="" alt="X-Ray preview" />
+        <button class="btn btn-ghost" id="clearBtn">✕ Clear</button>
+      </div>
+
+      <button class="btn btn-run" id="runBtn" disabled>
+        Run Diagnosis
+      </button>
+
+      <div class="error-box hidden" id="errorBox"></div>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="panel results-panel" id="resultsPanel">
+      <div class="results-placeholder" id="resultsPlaceholder">
+        <span class="placeholder-icon">📋</span>
+        <p>Results will appear here after diagnosis</p>
+      </div>
+
+      <div class="results-content hidden" id="resultsContent">
+
+        <div class="verdict" id="verdict"></div>
+
+        <h3 class="results-title">Pathology Probabilities</h3>
+        <p class="results-sub">Sorted by confidence · Threshold 0.30 for positive</p>
+
+        <div class="bars" id="bars"></div>
+
+      </div>
+
+      <div class="loading hidden" id="loading">
+        <div class="spinner"></div>
+        <p>Running inference…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>For research use only — not a clinical diagnostic tool.</p>
+    <p>Model: DenseNet121 · Dataset: NIH ChestX-ray14 · Backend: Flask + TensorFlow</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

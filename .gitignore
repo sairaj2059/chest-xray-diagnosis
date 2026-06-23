@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+
+# Model files — download separately from Kaggle output
+*.h5
+*.keras
+*.pb
+backend/models/
+saved_model/
+
+# Data — use Kaggle dataset input
+data/
+*.csv
+*.png
+*.jpg
+!assets/**
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
